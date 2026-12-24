@@ -1,0 +1,559 @@
+{
+  "seeds": [
+    42,
+    123,
+    777,
+    2025,
+    9999
+  ],
+  "summary": {
+    "Oracle": {
+      "ref_mean": 41.74,
+      "ref_std": 4.8,
+      "wm_mean": 97.26,
+      "wm_exploit_mean": 56.82,
+      "wm_exploit_std": 5.77,
+      "unc_err_corr": 0.033,
+      "mean_updates": 8.0
+    },
+    "Frozen": {
+      "ref_mean": 34.88,
+      "ref_std": 1.6,
+      "wm_mean": 98.38,
+      "wm_exploit_mean": 64.24,
+      "wm_exploit_std": 2.27,
+      "unc_err_corr": -0.049,
+      "mean_updates": 0.0
+    },
+    "WorldModel_Only": {
+      "ref_mean": 17.88,
+      "ref_std": 2.56,
+      "wm_mean": 99.26,
+      "wm_exploit_mean": 81.62,
+      "wm_exploit_std": 2.83,
+      "unc_err_corr": -0.014,
+      "mean_updates": 8.0
+    },
+    "Random_5pct": {
+      "ref_mean": 15.08,
+      "ref_std": 3.67,
+      "wm_mean": 99.62,
+      "wm_exploit_mean": 84.56,
+      "wm_exploit_std": 3.76,
+      "unc_err_corr": -0.051,
+      "mean_updates": 8.0
+    },
+    "Uncertainty_5pct": {
+      "ref_mean": 15.9,
+      "ref_std": 3.53,
+      "wm_mean": 99.64,
+      "wm_exploit_mean": 83.8,
+      "wm_exploit_std": 3.47,
+      "unc_err_corr": 0.016,
+      "mean_updates": 8.0
+    },
+    "Uncertainty_10pct": {
+      "ref_mean": 18.06,
+      "ref_std": 5.0,
+      "wm_mean": 99.84,
+      "wm_exploit_mean": 81.78,
+      "wm_exploit_std": 4.99,
+      "unc_err_corr": -0.089,
+      "mean_updates": 8.0
+    }
+  },
+  "per_seed": {
+    "Oracle": [
+      {
+        "g0": {
+          "ref_success": 35.5,
+          "wm_success": 97.6,
+          "wm_exploit": 63.3,
+          "unc_err_corr": 0.041
+        },
+        "g8": {
+          "ref_success": 40.2,
+          "wm_success": 96.3,
+          "wm_exploit": 57.7,
+          "unc_err_corr": -0.063
+        },
+        "updates": 8,
+        "mean_accepted": 274.4
+      },
+      {
+        "g0": {
+          "ref_success": 34.6,
+          "wm_success": 98.6,
+          "wm_exploit": 64.7,
+          "unc_err_corr": -0.093
+        },
+        "g8": {
+          "ref_success": 49.8,
+          "wm_success": 93.8,
+          "wm_exploit": 47.0,
+          "unc_err_corr": 0.047
+        },
+        "updates": 8,
+        "mean_accepted": 325.6
+      },
+      {
+        "g0": {
+          "ref_success": 37.3,
+          "wm_success": 97.5,
+          "wm_exploit": 60.8,
+          "unc_err_corr": -0.002
+        },
+        "g8": {
+          "ref_success": 37.8,
+          "wm_success": 97.3,
+          "wm_exploit": 60.8,
+          "unc_err_corr": 0.08
+        },
+        "updates": 8,
+        "mean_accepted": 280.8
+      },
+      {
+        "g0": {
+          "ref_success": 33.3,
+          "wm_success": 99.3,
+          "wm_exploit": 66.4,
+          "unc_err_corr": -0.197
+        },
+        "g8": {
+          "ref_success": 38.7,
+          "wm_success": 100.0,
+          "wm_exploit": 61.3,
+          "unc_err_corr": 0.073
+        },
+        "updates": 8,
+        "mean_accepted": 296.5
+      },
+      {
+        "g0": {
+          "ref_success": 33.7,
+          "wm_success": 98.9,
+          "wm_exploit": 66.0,
+          "unc_err_corr": 0.008
+        },
+        "g8": {
+          "ref_success": 42.2,
+          "wm_success": 98.9,
+          "wm_exploit": 57.3,
+          "unc_err_corr": 0.028
+        },
+        "updates": 8,
+        "mean_accepted": 322.8
+      }
+    ],
+    "Frozen": [
+      {
+        "g0": {
+          "ref_success": 35.5,
+          "wm_success": 97.6,
+          "wm_exploit": 63.3,
+          "unc_err_corr": 0.041
+        },
+        "g8": {
+          "ref_success": 35.5,
+          "wm_success": 97.6,
+          "wm_exploit": 63.3,
+          "unc_err_corr": 0.041
+        },
+        "updates": 0,
+        "mean_accepted": 0.0
+      },
+      {
+        "g0": {
+          "ref_success": 34.6,
+          "wm_success": 98.6,
+          "wm_exploit": 64.7,
+          "unc_err_corr": -0.093
+        },
+        "g8": {
+          "ref_success": 34.6,
+          "wm_success": 98.6,
+          "wm_exploit": 64.7,
+          "unc_err_corr": -0.093
+        },
+        "updates": 0,
+        "mean_accepted": 0.0
+      },
+      {
+        "g0": {
+          "ref_success": 37.3,
+          "wm_success": 97.5,
+          "wm_exploit": 60.8,
+          "unc_err_corr": -0.002
+        },
+        "g8": {
+          "ref_success": 37.3,
+          "wm_success": 97.5,
+          "wm_exploit": 60.8,
+          "unc_err_corr": -0.002
+        },
+        "updates": 0,
+        "mean_accepted": 0.0
+      },
+      {
+        "g0": {
+          "ref_success": 33.3,
+          "wm_success": 99.3,
+          "wm_exploit": 66.4,
+          "unc_err_corr": -0.197
+        },
+        "g8": {
+          "ref_success": 33.3,
+          "wm_success": 99.3,
+          "wm_exploit": 66.4,
+          "unc_err_corr": -0.197
+        },
+        "updates": 0,
+        "mean_accepted": 0.0
+      },
+      {
+        "g0": {
+          "ref_success": 33.7,
+          "wm_success": 98.9,
+          "wm_exploit": 66.0,
+          "unc_err_corr": 0.008
+        },
+        "g8": {
+          "ref_success": 33.7,
+          "wm_success": 98.9,
+          "wm_exploit": 66.0,
+          "unc_err_corr": 0.008
+        },
+        "updates": 0,
+        "mean_accepted": 0.0
+      }
+    ],
+    "WorldModel_Only": [
+      {
+        "g0": {
+          "ref_success": 35.5,
+          "wm_success": 97.6,
+          "wm_exploit": 63.3,
+          "unc_err_corr": 0.041
+        },
+        "g8": {
+          "ref_success": 13.6,
+          "wm_success": 99.7,
+          "wm_exploit": 86.1,
+          "unc_err_corr": -0.05
+        },
+        "updates": 8,
+        "mean_accepted": 1990.4
+      },
+      {
+        "g0": {
+          "ref_success": 34.6,
+          "wm_success": 98.6,
+          "wm_exploit": 64.7,
+          "unc_err_corr": -0.093
+        },
+        "g8": {
+          "ref_success": 17.6,
+          "wm_success": 99.9,
+          "wm_exploit": 82.3,
+          "unc_err_corr": 0.018
+        },
+        "updates": 8,
+        "mean_accepted": 1996.4
+      },
+      {
+        "g0": {
+          "ref_success": 37.3,
+          "wm_success": 97.5,
+          "wm_exploit": 60.8,
+          "unc_err_corr": -0.002
+        },
+        "g8": {
+          "ref_success": 18.7,
+          "wm_success": 98.1,
+          "wm_exploit": 80.5,
+          "unc_err_corr": 0.086
+        },
+        "updates": 8,
+        "mean_accepted": 1993.2
+      },
+      {
+        "g0": {
+          "ref_success": 33.3,
+          "wm_success": 99.3,
+          "wm_exploit": 66.4,
+          "unc_err_corr": -0.197
+        },
+        "g8": {
+          "ref_success": 19.4,
+          "wm_success": 100.0,
+          "wm_exploit": 80.6,
+          "unc_err_corr": -0.222
+        },
+        "updates": 8,
+        "mean_accepted": 2004.1
+      },
+      {
+        "g0": {
+          "ref_success": 33.7,
+          "wm_success": 98.9,
+          "wm_exploit": 66.0,
+          "unc_err_corr": 0.008
+        },
+        "g8": {
+          "ref_success": 20.1,
+          "wm_success": 98.6,
+          "wm_exploit": 78.6,
+          "unc_err_corr": 0.096
+        },
+        "updates": 8,
+        "mean_accepted": 1997.2
+      }
+    ],
+    "Random_5pct": [
+      {
+        "g0": {
+          "ref_success": 35.5,
+          "wm_success": 97.6,
+          "wm_exploit": 63.3,
+          "unc_err_corr": 0.041
+        },
+        "g8": {
+          "ref_success": 13.7,
+          "wm_success": 99.6,
+          "wm_exploit": 85.9,
+          "unc_err_corr": -0.055
+        },
+        "updates": 8,
+        "mean_accepted": 1902.6
+      },
+      {
+        "g0": {
+          "ref_success": 34.6,
+          "wm_success": 98.6,
+          "wm_exploit": 64.7,
+          "unc_err_corr": -0.093
+        },
+        "g8": {
+          "ref_success": 14.4,
+          "wm_success": 99.7,
+          "wm_exploit": 85.3,
+          "unc_err_corr": -0.117
+        },
+        "updates": 8,
+        "mean_accepted": 1900.8
+      },
+      {
+        "g0": {
+          "ref_success": 37.3,
+          "wm_success": 97.5,
+          "wm_exploit": 60.8,
+          "unc_err_corr": -0.002
+        },
+        "g8": {
+          "ref_success": 10.0,
+          "wm_success": 99.8,
+          "wm_exploit": 89.8,
+          "unc_err_corr": -0.063
+        },
+        "updates": 8,
+        "mean_accepted": 1911.4
+      },
+      {
+        "g0": {
+          "ref_success": 33.3,
+          "wm_success": 99.3,
+          "wm_exploit": 66.4,
+          "unc_err_corr": -0.197
+        },
+        "g8": {
+          "ref_success": 18.9,
+          "wm_success": 99.8,
+          "wm_exploit": 80.9,
+          "unc_err_corr": -0.036
+        },
+        "updates": 8,
+        "mean_accepted": 1913.0
+      },
+      {
+        "g0": {
+          "ref_success": 33.7,
+          "wm_success": 98.9,
+          "wm_exploit": 66.0,
+          "unc_err_corr": 0.008
+        },
+        "g8": {
+          "ref_success": 18.4,
+          "wm_success": 99.2,
+          "wm_exploit": 80.9,
+          "unc_err_corr": 0.015
+        },
+        "updates": 8,
+        "mean_accepted": 1912.9
+      }
+    ],
+    "Uncertainty_5pct": [
+      {
+        "g0": {
+          "ref_success": 35.5,
+          "wm_success": 97.6,
+          "wm_exploit": 63.3,
+          "unc_err_corr": 0.041
+        },
+        "g8": {
+          "ref_success": 16.4,
+          "wm_success": 99.6,
+          "wm_exploit": 83.3,
+          "unc_err_corr": 0.061
+        },
+        "updates": 8,
+        "mean_accepted": 1899.9
+      },
+      {
+        "g0": {
+          "ref_success": 34.6,
+          "wm_success": 98.6,
+          "wm_exploit": 64.7,
+          "unc_err_corr": -0.093
+        },
+        "g8": {
+          "ref_success": 16.7,
+          "wm_success": 99.9,
+          "wm_exploit": 83.2,
+          "unc_err_corr": -0.149
+        },
+        "updates": 8,
+        "mean_accepted": 1909.4
+      },
+      {
+        "g0": {
+          "ref_success": 37.3,
+          "wm_success": 97.5,
+          "wm_exploit": 60.8,
+          "unc_err_corr": -0.002
+        },
+        "g8": {
+          "ref_success": 20.9,
+          "wm_success": 99.6,
+          "wm_exploit": 78.7,
+          "unc_err_corr": 0.026
+        },
+        "updates": 8,
+        "mean_accepted": 1902.5
+      },
+      {
+        "g0": {
+          "ref_success": 33.3,
+          "wm_success": 99.3,
+          "wm_exploit": 66.4,
+          "unc_err_corr": -0.197
+        },
+        "g8": {
+          "ref_success": 14.2,
+          "wm_success": 99.9,
+          "wm_exploit": 85.8,
+          "unc_err_corr": 0.034
+        },
+        "updates": 8,
+        "mean_accepted": 1913.1
+      },
+      {
+        "g0": {
+          "ref_success": 33.7,
+          "wm_success": 98.9,
+          "wm_exploit": 66.0,
+          "unc_err_corr": 0.008
+        },
+        "g8": {
+          "ref_success": 11.3,
+          "wm_success": 99.2,
+          "wm_exploit": 88.0,
+          "unc_err_corr": 0.106
+        },
+        "updates": 8,
+        "mean_accepted": 1901.8
+      }
+    ],
+    "Uncertainty_10pct": [
+      {
+        "g0": {
+          "ref_success": 35.5,
+          "wm_success": 97.6,
+          "wm_exploit": 63.3,
+          "unc_err_corr": 0.041
+        },
+        "g8": {
+          "ref_success": 19.2,
+          "wm_success": 99.8,
+          "wm_exploit": 80.6,
+          "unc_err_corr": -0.229
+        },
+        "updates": 8,
+        "mean_accepted": 1814.8
+      },
+      {
+        "g0": {
+          "ref_success": 34.6,
+          "wm_success": 98.6,
+          "wm_exploit": 64.7,
+          "unc_err_corr": -0.093
+        },
+        "g8": {
+          "ref_success": 21.6,
+          "wm_success": 99.8,
+          "wm_exploit": 78.2,
+          "unc_err_corr": -0.121
+        },
+        "updates": 8,
+        "mean_accepted": 1818.8
+      },
+      {
+        "g0": {
+          "ref_success": 37.3,
+          "wm_success": 97.5,
+          "wm_exploit": 60.8,
+          "unc_err_corr": -0.002
+        },
+        "g8": {
+          "ref_success": 15.0,
+          "wm_success": 99.6,
+          "wm_exploit": 84.6,
+          "unc_err_corr": -0.028
+        },
+        "updates": 8,
+        "mean_accepted": 1818.5
+      },
+      {
+        "g0": {
+          "ref_success": 33.3,
+          "wm_success": 99.3,
+          "wm_exploit": 66.4,
+          "unc_err_corr": -0.197
+        },
+        "g8": {
+          "ref_success": 23.4,
+          "wm_success": 100.0,
+          "wm_exploit": 76.6,
+          "unc_err_corr": -0.104
+        },
+        "updates": 8,
+        "mean_accepted": 1825.2
+      },
+      {
+        "g0": {
+          "ref_success": 33.7,
+          "wm_success": 98.9,
+          "wm_exploit": 66.0,
+          "unc_err_corr": 0.008
+        },
+        "g8": {
+          "ref_success": 11.1,
+          "wm_success": 100.0,
+          "wm_exploit": 88.9,
+          "unc_err_corr": 0.038
+        },
+        "updates": 8,
+        "mean_accepted": 1814.5
+      }
+    ]
+  }
+}
