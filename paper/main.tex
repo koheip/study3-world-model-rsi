@@ -28,6 +28,9 @@ Iterative self-training---generating candidate trajectories, filtering them with
 
 This raises a practical budget-allocation question: \emph{when an agent can query the reference simulator on at most $\sim 5\%$ of candidate trajectories per generation, how should those queries be selected and used?} Specifically, we separate two design axes that are often conflated in active-learning pipelines: (1) whether grounding queries are selected uniformly at random or by ensemble epistemic uncertainty, and (2) whether queries are drawn from all candidates or restricted to trajectories predicted as successful by the world model.
 
+\section{Related Work}
+Learning policies inside learned dynamics models dates back to Dyna~\cite{sutton1991dyna} and modern latent world models~\cite{ha2018worldmodels}. To mitigate model bias and compounding rollout errors, probabilistic ensembles~\cite{lakshminarayanan2017deepensembles} have been widely used for trajectory sampling (PETS~\cite{chua2018pets}) and short-horizon rollouts (MBPO~\cite{janner2019mbpo}). In offline model-based RL, MOPO~\cite{yu2020mopo} and MOReL~\cite{kidambi2020morel} penalize or halt rollouts in high-uncertainty regions to prevent model exploitation. Our work complements these offline methods by studying an \emph{online limited-budget grounding} setting where up to $\sim 5\%$ of self-training candidates can be evaluated in the reference simulator, connecting model-based RL to active learning and acquisition bias~\cite{settles2009active} and extending our prior fixed-mismatch analysis~\cite{matsunobu2026study2}.
+
 \section{Experimental Protocol}
 \paragraph{Environments and World-Model Ensemble.}
 We evaluate two vectorized continuous-dynamics environments from Study~2: (i) \textbf{2D Planar Pushing} ($H=8$, 81 discrete force actions, true friction $\mu_{\text{true}}=0.30$, initial offline world-model data collected at $\mu_{\text{init}}=0.24$), and (ii) \textbf{Nonlinear Pendulum Swing-Up} ($H=12$, 21 discrete torque actions, true damping $b_{\text{true}}=0.25$, initial offline world-model data collected at $b_{\text{init}}=0.05$). In each environment, we train a 5-member autoregressive step-transition MLP ensemble ($M=5$, bootstrapped per member) on 300 initial mismatched trajectories, and initialize a 4-layer causal \texttt{PolicyTransformer} on 1,500 noisy expert trajectories.
@@ -98,6 +101,53 @@ Figure~\ref{fig:sweep} summarizes our exploratory 5-seed budget sweep ($k \in \{
 \end{figure}
 
 \section{Limitations and Conclusion}
-This study is limited to two low-dimensional simulated continuous-dynamics tasks (Sim-to-Sim) and a single world-model family (5-MLP ensemble); real-world robotic transfer and 10-seed precision/recall diagnostics at $1\%$ budget remain future work. Within these bounds, our controlled $2\times 2$ experiments demonstrate that small-budget ($\sim 5\%$) reference-simulator grounding combined with world-model updating recovers $83\%$--$91\%$ of the Oracle-vs.-WorldModel-Only gap across two environments, and highlight that candidate-pool coverage matters at least as much as uncertainty-based acquisition heuristics.
+This study is limited to two low-dimensional simulated continuous-dynamics tasks (Sim-to-Sim) and a single world-model family (5-MLP ensemble); real-world robotic transfer and 10-seed precision/recall diagnostics at $1\%$ budget remain future work. Note also that our $\sim 5\%$ grounding conditions jointly apply reference-label replacement and world-model updating, so recovery should be interpreted as the combined effect of both mechanisms. Within these bounds, our controlled $2\times 2$ experiments demonstrate that small-budget ($\sim 5\%$) reference-simulator grounding combined with world-model updating recovers $83\%$--$91\%$ of the Oracle-vs.-WorldModel-Only gap across two environments. Our findings suggest that candidate-pool coverage warrants further investigation alongside uncertainty-based acquisition strategies.
+
+\begin{thebibliography}{9}
+\bibitem{sutton1991dyna}
+R.~S. Sutton.
+\newblock Dyna, an integrated architecture for learning, planning, and reacting.
+\newblock \emph{ACM SIGART Bulletin}, 2(4):160--163, 1991.
+
+\bibitem{settles2009active}
+B.~Settles.
+\newblock Active learning literature survey.
+\newblock Computer Sciences Technical Report 1648, University of Wisconsin--Madison, 2009.
+
+\bibitem{lakshminarayanan2017deepensembles}
+B.~Lakshminarayanan, A.~Pritzel, and C.~Blundell.
+\newblock Simple and scalable predictive uncertainty estimation using deep ensembles.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2017.
+
+\bibitem{ha2018worldmodels}
+D.~Ha and J.~Schmidhuber.
+\newblock Recurrent world models facilitate policy evolution.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2018.
+
+\bibitem{chua2018pets}
+K.~Chua, R.~Calandra, R.~McAllister, and S.~Levine.
+\newblock Deep reinforcement learning in a handful of trials using probabilistic dynamics models.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2018.
+
+\bibitem{janner2019mbpo}
+M.~Janner, J.~Fu, M.~Zhang, and S.~Levine.
+\newblock When to trust your model: Model-based policy optimization.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2019.
+
+\bibitem{yu2020mopo}
+T.~Yu, G.~Thomas, L.~Yu, S.~Ermon, J.~Y. Zou, S.~Levine, C.~Finn, and T.~Ma.
+\newblock MOPO: Model-based offline policy optimization.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2020.
+
+\bibitem{kidambi2020morel}
+R.~Kidambi, A.~Rajeswaran, P.~Netrapalli, and T.~Joachims.
+\newblock MOReL: Model-based offline reinforcement learning.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2020.
+
+\bibitem{matsunobu2026study2}
+K.~Matsunobu.
+\newblock Simulator exploitation and learning stagnation in iterative self-training under mismatched physics.
+\newblock Zenodo Preprint, DOI: \href{https://doi.org/10.5281/zenodo.25555833}{10.5281/zenodo.25555833}, 2026.
+\end{thebibliography}
 
 \end{document}
