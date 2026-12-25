@@ -1,0 +1,103 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,margin=0.72in]{geometry}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\title{\textbf{World-Model Updating and Acquisition Bias in Iterative Self-Training\\under Limited Grounding Budgets}}
+\author{Kohei Matsunobu\\
+\textit{ZEN University, Japan}\\
+\texttt{https://github.com/koheip/study3-world-model-rsi}}
+\date{December 2026 \quad (\textit{Preprint --- Non-Peer-Reviewed})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When self-training policies rely on a learned dynamics world model as a verifier, prediction errors can be exploited by the policy, collapsing performance on the true environment. Extending our prior simulator-mismatch study (Study~2) to a learned 5-MLP autoregressive step-transition world-model ensemble, we investigate iterative self-training under limited reference-simulator grounding budgets across two continuous-dynamics control environments: \textit{2D Planar Pushing} and \textit{Nonlinear Pendulum Swing-Up}. Using a controlled $2\times 2$ factorial design (Random vs.\ Ensemble-Uncertainty selection $\times$ All vs.\ Predicted-Positive candidate pools) over 10 seeds and 8 generations with separated task/selection RNGs and strict per-generation trajectory budgets (up to $\sim 5\%$, $k=102/2{,}048$), we find three main results. First, updating the world model with $\sim 5\%$ randomly selected reference-simulator trajectories (816 vs.\ 16,384 Oracle trajectories, separate from initial offline data) yields large, statistically significant reference-success gains over a fixed world model in both environments: $+21.06$\,pt in Pushing ($24.62\% \to 45.68\%$, $p_{\text{holm}}=0.0117$) and $+22.28$\,pt in Pendulum ($1.81\% \to 24.09\%$, $p_{\text{holm}}=0.0117$), recovering $82.95\%$ and $90.79\%$ of the Oracle-vs.-WorldModel-Only gap. Second, once candidate pools are matched, ensemble-uncertainty acquisition does not significantly outperform random acquisition (main effects $-0.60$\,pt and $-0.48$\,pt, n.s.). Third, restricting acquisition to world-model-predicted positives is consistently associated with lower reference success in both environments (main effects $-6.08$\,pt and $-1.95$\,pt, same sign across environments though non-significant after Holm correction), compounded by unspent query budgets in Pendulum. Exploratory 5-seed budget sweeps ($1\%$, $2.5\%$, $5\%$) further reveal that most recovery occurs by $2.5\%$--$5\%$, while at $1\%$ in Pendulum uncertainty selection sharply suppresses world-model exploitation ($2.18\%$ vs.\ $23.32\%$) without raising reference success.
+\end{abstract}
+
+\section{Introduction}
+Iterative self-training---generating candidate trajectories, filtering them with a verifier, and updating the policy on accepted samples---can fail when the verifier is imperfect. In Study~2 (\href{https://doi.org/10.5281/zenodo.25555833}{DOI: 10.5281/zenodo.25555833}), we showed that fixed physical-parameter mismatch causes simulator exploitation $P(S=1, T=0)$ and that overly wide multi-physics verifiers can halt policy updates entirely. In practice, however, many Physical AI systems rely not on fixed analytical equations but on \emph{learned world models} trained from limited offline trajectories.
+
+This raises a practical budget-allocation question: \emph{when an agent can query the reference simulator on at most $\sim 5\%$ of candidate trajectories per generation, how should those queries be selected and used?} Specifically, we separate two design axes that are often conflated in active-learning pipelines: (1) whether grounding queries are selected uniformly at random or by ensemble epistemic uncertainty, and (2) whether queries are drawn from all candidates or restricted to trajectories predicted as successful by the world model.
+
+\section{Experimental Protocol}
+\paragraph{Environments and World-Model Ensemble.}
+We evaluate two vectorized continuous-dynamics environments from Study~2: (i) \textbf{2D Planar Pushing} ($H=8$, 81 discrete force actions, true friction $\mu_{\text{true}}=0.30$, initial offline world-model data collected at $\mu_{\text{init}}=0.24$), and (ii) \textbf{Nonlinear Pendulum Swing-Up} ($H=12$, 21 discrete torque actions, true damping $b_{\text{true}}=0.25$, initial offline world-model data collected at $b_{\text{init}}=0.05$). In each environment, we train a 5-member autoregressive step-transition MLP ensemble ($M=5$, bootstrapped per member) on 300 initial mismatched trajectories, and initialize a 4-layer causal \texttt{PolicyTransformer} on 1,500 noisy expert trajectories.
+
+\paragraph{Strict Budget Enforcement and RNG Separation.}
+Each condition runs for 8 generations with $2{,}048$ rollouts/generation across 10 paired seeds. To prevent RNG coupling across conditions, task sampling (\texttt{rng\_tasks}) and query selection (\texttt{rng\_sel}) use independent NumPy generators. Under all $\sim 5\%$ conditions, the reference simulator is invoked \emph{only} on the selected indices ($k=102$, $4.98\%$ per generation; at most $816$ trajectories over 8 generations vs.\ $16{,}384$ for Oracle). Selected transitions are used both to replace world-model labels and to fine-tune the world-model ensemble (4 epochs, $\text{lr}=5\times 10^{-4}$).
+
+\paragraph{Statistical Analysis.}
+For each environment, we run exact two-sided $2^{10}$ paired sign-flip permutation tests (1,024 permutations) on: (a) 6 pairwise comparisons with 6-test Holm--Bonferroni correction, and (b) 3 orthogonal $2\times 2$ factorial contrasts (Positive-Only main effect, Uncertainty main effect, and Interaction) with 3-test Holm correction.
+
+\section{Results}
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Study 3 $2\times 2$ Factorial Results at Generation 8 (10 seeds, mean $\pm$ SD). \textit{Ref} is reference-simulator success; \textit{Exp} is world-model exploitation $P(\hat{S}=1, T=0)$. Selected trajectories are summed over 8 generations (excluding initial 300 WM / 1,500 policy trajectories).}
+\label{tab:main}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{\textbf{2D Planar Pushing}} & \multicolumn{3}{c}{\textbf{Nonlinear Pendulum Swing-Up}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Condition} & \textbf{Ref (\%)} $\uparrow$ & \textbf{Exp (\%)} $\downarrow$ & \textbf{Trajs} & \textbf{Ref (\%)} $\uparrow$ & \textbf{Exp (\%)} $\downarrow$ & \textbf{Trajs} \\
+\midrule
+Oracle (100\% ref.) & $50.01 \pm 5.51$ & $10.33 \pm 3.42$ & 16,384.0 & $26.35 \pm 3.99$ & $2.36 \pm 1.04$ & 16,384.0 \\
+WorldModel\_Only (0\%) & $24.62 \pm 2.94$ & $20.88 \pm 5.09$ & 0.0 & $1.81 \pm 1.24$ & $29.89 \pm 4.01$ & 0.0 \\
+\midrule
+Random\_All ($\sim 5\%$) & $\mathbf{45.68 \pm 6.39}$ & $2.90 \pm 1.38$ & 816.0 & $\mathbf{24.09 \pm 3.57}$ & $4.74 \pm 1.65$ & 816.0 \\
+Random\_Positive ($\sim 5\%$) & $37.27 \pm 7.24$ & $2.13 \pm 0.85$ & 810.8 & $20.30 \pm 6.41$ & $3.39 \pm 2.26$ & 681.9 \\
+Uncertainty\_All ($\sim 5\%$) & $42.75 \pm 6.91$ & $3.34 \pm 0.93$ & 816.0 & $21.76 \pm 4.13$ & $4.31 \pm 1.79$ & 816.0 \\
+Uncertainty\_Positive ($\sim 5\%$) & $39.01 \pm 6.51$ & $2.33 \pm 0.63$ & 810.8 & $21.66 \pm 5.23$ & $3.95 \pm 1.42$ & 778.8 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_study3_2x2_factorial.pdf}
+\caption{2D Planar Pushing ($2\times 2$ factorial, 10 seeds, Gen 8). Updating the world model with $\sim 5\%$ reference trajectories recovers most of Oracle performance.}
+\label{fig:push}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_study3_pendulum_2x2.pdf}
+\caption{Nonlinear Pendulum Swing-Up ($2\times 2$ factorial, 10 seeds, Gen 8). WorldModel\_Only collapses to $1.81\%$ Ref ($29.89\%$ Exp), while Random\_All ($\sim 5\%$) recovers $24.09\%$.}
+\label{fig:pend}
+\end{figure}
+
+\subsection{Large Recovery from $\sim 5\%$ World-Model Updating}
+Table~\ref{tab:main} and Figures~\ref{fig:push}--\ref{fig:pend} show that fixing the learned world model (\texttt{WorldModel\_Only}) leads to severe exploitation ($20.88\%$ in Pushing; $29.89\%$ in Pendulum, collapsing reference success to $1.81\%$). Updating the world model with $\sim 5\%$ randomly selected reference trajectories (\texttt{Random\_All}) significantly improves reference success by $+21.06$\,pt in Pushing ($p_{\text{holm}}=0.0117$) and $+22.28$\,pt in Pendulum ($p_{\text{holm}}=0.0117$). Measuring descriptive gap recovery as $(S_{\text{RandomAll}} - S_{\text{WMOnly}}) / (S_{\text{Oracle}} - S_{\text{WMOnly}})$, $\sim 5\%$ grounding recovers $\mathbf{82.95\%}$ (Pushing) and $\mathbf{90.79\%}$ (Pendulum) of the Oracle-vs.-WorldModel-Only gap.
+
+\subsection{$2\times 2$ Factorial Analysis: Selection vs.\ Candidate Pool}
+Across both environments, the orthogonal $2\times 2$ contrasts share identical signs:
+\begin{itemize}
+  \item \textbf{Uncertainty main effect}: $-0.60$\,pt ($p_{\text{raw}}=0.664$) in Pushing and $-0.48$\,pt ($p_{\text{raw}}=0.707$) in Pendulum. We find no evidence that ensemble-uncertainty acquisition consistently outperforms random acquisition when candidate pools are matched.
+  \item \textbf{Positive-Only main effect}: $-6.08$\,pt ($p_{\text{raw}}=0.0195$, $p_{\text{holm}}=0.0586$) in Pushing and $-1.95$\,pt ($p_{\text{raw}}=0.1484$, $p_{\text{holm}}=0.4453$) in Pendulum. Restricting queries to predicted positives is consistently associated with lower reference success (suggestive rather than Holm-significant), and in Pendulum leaves $16.4\%$ of the query budget unspent ($681.9$ vs.\ $816.0$) while reducing policy training samples ($861.6$ vs.\ $1{,}498.2$).
+  \item \textbf{Interaction (Uncertainty $\times$ Positive-Only)}: $+4.67$\,pt ($p_{\text{raw}}=0.143$) in Pushing and $+3.69$\,pt ($p_{\text{raw}}=0.291$) in Pendulum.
+\end{itemize}
+
+\subsection{Exploratory Budget Sweep ($1\%$, $2.5\%$, $5\%$)}
+Figure~\ref{fig:sweep} summarizes our exploratory 5-seed budget sweep ($k \in \{20, 51, 102\}$ per generation). Most performance recovery occurs by $2.5\%$--$5\%$ in both environments (e.g., Pendulum \texttt{Random\_All} rises from $3.24\%$ at $0\%$ to $26.24\%$ at $2.5\%$). Notably, at the extreme $1\%$ budget in Pendulum, \texttt{Uncertainty\_All} sharply reduces world-model exploitation ($2.18\%$ vs.\ $23.32\%$ for \texttt{Random\_All}) without improving reference success ($13.12\%$ vs.\ $16.06\%$), echoing Study~2's finding that stricter filtering can suppress exploitation while simultaneously reducing useful policy-update coverage.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_study3_budget_sweep.pdf}
+\caption{Exploratory 5-seed budget sweep ($0\%$, $1\%$, $2.5\%$, $5\%$) with Oracle (100\%) shown as a reference baseline.}
+\label{fig:sweep}
+\end{figure}
+
+\section{Limitations and Conclusion}
+This study is limited to two low-dimensional simulated continuous-dynamics tasks (Sim-to-Sim) and a single world-model family (5-MLP ensemble); real-world robotic transfer and 10-seed precision/recall diagnostics at $1\%$ budget remain future work. Within these bounds, our controlled $2\times 2$ experiments demonstrate that small-budget ($\sim 5\%$) reference-simulator grounding combined with world-model updating recovers $83\%$--$91\%$ of the Oracle-vs.-WorldModel-Only gap across two environments, and highlight that candidate-pool coverage matters at least as much as uncertainty-based acquisition heuristics.
+
+\end{document}
