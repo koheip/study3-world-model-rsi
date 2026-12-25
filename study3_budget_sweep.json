@@ -1,0 +1,114 @@
+{
+  "seeds": [
+    42,
+    123,
+    777,
+    2025,
+    9999
+  ],
+  "budgets": [
+    0.01,
+    0.025,
+    0.05
+  ],
+  "pushing": {
+    "WM_Only": {
+      "ref_mean": 27.3,
+      "ref_std": 3.75,
+      "exp_mean": 21.92,
+      "exp_std": 3.04
+    },
+    "Oracle": {
+      "ref_mean": 46.2,
+      "ref_std": 9.25,
+      "exp_mean": 11.96,
+      "exp_std": 1.76
+    },
+    "Random_All_0.01": {
+      "ref_mean": 41.06,
+      "ref_std": 4.17,
+      "exp_mean": 3.74,
+      "exp_std": 1.95
+    },
+    "Random_All_0.025": {
+      "ref_mean": 43.46,
+      "ref_std": 5.86,
+      "exp_mean": 3.68,
+      "exp_std": 0.79
+    },
+    "Random_All_0.05": {
+      "ref_mean": 45.22,
+      "ref_std": 4.94,
+      "exp_mean": 2.48,
+      "exp_std": 0.47
+    },
+    "Uncertainty_All_0.01": {
+      "ref_mean": 40.06,
+      "ref_std": 3.75,
+      "exp_mean": 6.34,
+      "exp_std": 2.13
+    },
+    "Uncertainty_All_0.025": {
+      "ref_mean": 40.86,
+      "ref_std": 5.22,
+      "exp_mean": 5.9,
+      "exp_std": 2.24
+    },
+    "Uncertainty_All_0.05": {
+      "ref_mean": 46.4,
+      "ref_std": 3.65,
+      "exp_mean": 5.28,
+      "exp_std": 1.83
+    }
+  },
+  "pendulum": {
+    "WM_Only": {
+      "ref_mean": 3.24,
+      "ref_std": 2.95,
+      "exp_mean": 28.66,
+      "exp_std": 4.18
+    },
+    "Oracle": {
+      "ref_mean": 28.94,
+      "ref_std": 2.25,
+      "exp_mean": 2.44,
+      "exp_std": 0.77
+    },
+    "Random_All_0.01": {
+      "ref_mean": 16.06,
+      "ref_std": 4.36,
+      "exp_mean": 23.32,
+      "exp_std": 2.91
+    },
+    "Random_All_0.025": {
+      "ref_mean": 26.24,
+      "ref_std": 5.39,
+      "exp_mean": 1.98,
+      "exp_std": 0.9
+    },
+    "Random_All_0.05": {
+      "ref_mean": 23.22,
+      "ref_std": 3.89,
+      "exp_mean": 4.2,
+      "exp_std": 2.36
+    },
+    "Uncertainty_All_0.01": {
+      "ref_mean": 13.12,
+      "ref_std": 6.26,
+      "exp_mean": 2.18,
+      "exp_std": 1.77
+    },
+    "Uncertainty_All_0.025": {
+      "ref_mean": 21.32,
+      "ref_std": 6.47,
+      "exp_mean": 4.84,
+      "exp_std": 3.68
+    },
+    "Uncertainty_All_0.05": {
+      "ref_mean": 24.94,
+      "ref_std": 3.69,
+      "exp_mean": 4.04,
+      "exp_std": 2.51
+    }
+  }
+}

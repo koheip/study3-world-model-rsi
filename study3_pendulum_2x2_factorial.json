@@ -1,0 +1,276 @@
+{
+  "env": "Nonlinear Pendulum Swing-Up (b_true=0.25, b_init_wm=0.05)",
+  "seeds": [
+    42,
+    123,
+    777,
+    2025,
+    9999,
+    1001,
+    2002,
+    3003,
+    4004,
+    5005
+  ],
+  "summary": {
+    "Oracle": {
+      "ref_mean": 26.35,
+      "ref_std": 3.99,
+      "exp_mean": 2.36,
+      "exp_std": 1.04,
+      "avg_queried_trajectories": 16384.0,
+      "avg_positive_adopted": 2193.2,
+      "avg_training_samples": 2193.2,
+      "avg_wm_updates": 0.0,
+      "avg_policy_updates": 8.0,
+      "per_seed_ref": [
+        29.0,
+        26.3,
+        28.4,
+        27.7,
+        30.8,
+        24.7,
+        29.3,
+        25.6,
+        25.2,
+        16.5
+      ],
+      "per_seed_exp": [
+        2.8,
+        4.0,
+        1.5,
+        2.2,
+        3.9,
+        1.3,
+        2.4,
+        2.8,
+        1.8,
+        0.9
+      ]
+    },
+    "WorldModel_Only": {
+      "ref_mean": 1.81,
+      "ref_std": 1.24,
+      "exp_mean": 29.89,
+      "exp_std": 4.01,
+      "avg_queried_trajectories": 0.0,
+      "avg_positive_adopted": 0.0,
+      "avg_training_samples": 2372.1,
+      "avg_wm_updates": 0.0,
+      "avg_policy_updates": 8.0,
+      "per_seed_ref": [
+        0.6,
+        1.7,
+        2.6,
+        0.7,
+        0.3,
+        0.7,
+        1.9,
+        2.4,
+        4.0,
+        3.2
+      ],
+      "per_seed_exp": [
+        37.2,
+        27.7,
+        35.1,
+        26.5,
+        30.9,
+        29.7,
+        30.3,
+        23.3,
+        30.1,
+        28.1
+      ]
+    },
+    "Random_All": {
+      "ref_mean": 24.09,
+      "ref_std": 3.57,
+      "exp_mean": 4.74,
+      "exp_std": 1.65,
+      "avg_queried_trajectories": 816.0,
+      "avg_positive_adopted": 107.3,
+      "avg_training_samples": 1498.2,
+      "avg_wm_updates": 8.0,
+      "avg_policy_updates": 8.0,
+      "per_seed_ref": [
+        28.5,
+        21.4,
+        26.9,
+        29.5,
+        25.3,
+        22.5,
+        25.7,
+        21.3,
+        19.0,
+        20.8
+      ],
+      "per_seed_exp": [
+        4.9,
+        3.7,
+        5.1,
+        5.0,
+        5.4,
+        5.5,
+        8.5,
+        3.0,
+        3.2,
+        3.1
+      ]
+    },
+    "Random_Positive": {
+      "ref_mean": 20.3,
+      "ref_std": 6.41,
+      "exp_mean": 3.39,
+      "exp_std": 2.26,
+      "avg_queried_trajectories": 681.9,
+      "avg_positive_adopted": 423.4,
+      "avg_training_samples": 861.6,
+      "avg_wm_updates": 8.0,
+      "avg_policy_updates": 6.7,
+      "per_seed_ref": [
+        26.6,
+        14.3,
+        6.4,
+        22.9,
+        21.7,
+        23.4,
+        27.9,
+        23.9,
+        18.7,
+        17.2
+      ],
+      "per_seed_exp": [
+        3.6,
+        1.7,
+        0.0,
+        2.7,
+        1.3,
+        3.7,
+        4.9,
+        7.8,
+        2.7,
+        5.5
+      ]
+    },
+    "Uncertainty_All": {
+      "ref_mean": 21.76,
+      "ref_std": 4.13,
+      "exp_mean": 4.31,
+      "exp_std": 1.79,
+      "avg_queried_trajectories": 816.0,
+      "avg_positive_adopted": 62.1,
+      "avg_training_samples": 1372.1,
+      "avg_wm_updates": 8.0,
+      "avg_policy_updates": 8.0,
+      "per_seed_ref": [
+        22.7,
+        19.4,
+        22.0,
+        26.7,
+        24.5,
+        18.5,
+        27.6,
+        21.1,
+        21.7,
+        13.4
+      ],
+      "per_seed_exp": [
+        3.2,
+        1.5,
+        4.2,
+        6.5,
+        5.4,
+        7.5,
+        4.2,
+        2.7,
+        4.5,
+        3.4
+      ]
+    },
+    "Uncertainty_Positive": {
+      "ref_mean": 21.66,
+      "ref_std": 5.23,
+      "exp_mean": 3.95,
+      "exp_std": 1.42,
+      "avg_queried_trajectories": 778.8,
+      "avg_positive_adopted": 470.3,
+      "avg_training_samples": 1018.5,
+      "avg_wm_updates": 8.0,
+      "avg_policy_updates": 7.6,
+      "per_seed_ref": [
+        33.1,
+        20.5,
+        27.1,
+        17.0,
+        21.6,
+        18.4,
+        24.8,
+        18.9,
+        18.4,
+        16.8
+      ],
+      "per_seed_exp": [
+        2.2,
+        2.1,
+        4.7,
+        6.0,
+        4.7,
+        2.7,
+        4.2,
+        3.7,
+        6.0,
+        3.2
+      ]
+    }
+  },
+  "factorial_tests": {
+    "MainEffect_PositiveOnly": {
+      "effect_pt": -1.95,
+      "p_raw": 0.14844,
+      "p_holm": 0.44532
+    },
+    "MainEffect_Uncertainty": {
+      "effect_pt": -0.48,
+      "p_raw": 0.70703,
+      "p_holm": 0.70703
+    },
+    "Interaction_Unc_x_Pos": {
+      "effect_pt": 3.69,
+      "p_raw": 0.29102,
+      "p_holm": 0.58204
+    }
+  },
+  "pairwise_tests": {
+    "Random_All vs WorldModel_Only": {
+      "diff_pt": 22.28,
+      "p_raw": 0.00195,
+      "p_holm": 0.0117
+    },
+    "Uncertainty_All vs WorldModel_Only": {
+      "diff_pt": 19.95,
+      "p_raw": 0.00195,
+      "p_holm": 0.0117
+    },
+    "Random_Positive vs Random_All": {
+      "diff_pt": -3.79,
+      "p_raw": 0.07227,
+      "p_holm": 0.21681
+    },
+    "Uncertainty_Positive vs Uncertainty_All": {
+      "diff_pt": -0.1,
+      "p_raw": 0.9707,
+      "p_holm": 1.0
+    },
+    "Uncertainty_All vs Random_All": {
+      "diff_pt": -2.33,
+      "p_raw": 0.04883,
+      "p_holm": 0.19532
+    },
+    "Uncertainty_Positive vs Random_Positive": {
+      "diff_pt": 1.36,
+      "p_raw": 0.6875,
+      "p_holm": 1.0
+    }
+  }
+}
